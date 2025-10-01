@@ -13,14 +13,25 @@ public class Main {
         ServerSocket mioServerSocket = new ServerSocket(3000);
         Socket mioSocket = mioServerSocket.accept();
         System.out.println("Qualcuno si è collegato");
-        
+
         BufferedReader in = new BufferedReader(new InputStreamReader(mioSocket.getInputStream()));
         PrintWriter out = new PrintWriter(mioSocket.getOutputStream(), true);
 
-        String stringaRicevuta = in.readLine();
-        String stringaMaiuscola = stringaRicevuta.toUpperCase();
-        out.println(stringaMaiuscola);
-        
+        String stringaRicevuta;
+        do {
+            stringaRicevuta = in.readLine();
+
+            if (stringaRicevuta.equals("!")) {
+                out.println("Comunicazione chiusa");
+                System.out.println("Comunicazione chiusa");
+            } else {
+                String stringaMaiuscola = stringaRicevuta.toUpperCase();
+                out.println(stringaMaiuscola);
+            }
+
+        } while (!stringaRicevuta.equals("!"));
+
         mioServerSocket.close();
+
     }
 }
