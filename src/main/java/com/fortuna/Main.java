@@ -9,7 +9,7 @@ import java.net.Socket;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        System.out.println("Hello world!");
+        System.out.println("Server avviato");
         ServerSocket mioServerSocket = new ServerSocket(3000);
         Socket mioSocket = mioServerSocket.accept();
         System.out.println("Qualcuno si è collegato");
@@ -21,15 +21,17 @@ public class Main {
         do {
             stringaRicevuta = in.readLine();
 
+            System.out.println("Stringa ricevuta: " + stringaRicevuta);
+
             if (stringaRicevuta.equals("!")) {
                 out.println("Comunicazione chiusa");
                 System.out.println("Comunicazione chiusa");
-            } else {
-                String stringaMaiuscola = stringaRicevuta.toUpperCase();
-                out.println(stringaMaiuscola);
+                break;
             }
+            String stringaMaiuscola = stringaRicevuta.toUpperCase();
+            out.println(stringaMaiuscola);
 
-        } while (!stringaRicevuta.equals("!"));
+        } while (true);
 
         mioServerSocket.close();
 
